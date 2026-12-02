@@ -1,28 +1,33 @@
-# Siba E-Motion
+# SIBA E-Motion
 
-Interactive enhancement layer for the Siba E-Motion EV dealership site, built on top of a hardened static export.
+Studio site for SIBA E-Motion, the official Girne distributor of Geely, Dongfeng, Riddara, MG, Forthing and MAXUS.
 
-## Structure
-
-```
-media/          Remote assets (fonts, video, product images)
-site/           Site pages
-  index.html    English homepage
-  tr/           Turkish locale
-  assets/       Enhancement scripts and styles
-```
-
-## What Was Built
-
-Custom behavior is mounted as an isolated layer alongside the exported site — no generated bundles were modified. All injected nodes use `data-siba-*` attributes and degrade gracefully without JavaScript.
-
-**Model Switcher** — manifest-driven brand/model switcher replacing the compiled tab component. Liquid-glass tab rail, magnetic hover response, depth-based card transitions, pointer parallax on media, mobile scroll-snap carousel.
-
-**Hero Reactive Overlay** — Canvas 2D layer over the hero video. Pointer-tracking spotlight with eased interpolation, ripple bursts on click, `mix-blend-mode: screen`, reduced-motion safe.
+The previous Framer export remains in `site/` as an archive. This app replaces it.
 
 ## Stack
 
-Vanilla JS and CSS — no framework, no build step, no dependencies.
+Next.js (App Router), React, TypeScript, Tailwind CSS, Motion, and a Three.js stage via React Three Fiber. Per-model pages are static, with their own titles and Open Graph images.
 
-## Live Preview
-The live preview of this project is available at: https://siba-e-motion.vercel.app/
+Photography and the Geely EX5 24-frame spins are served from SIBA’s own host through a same-origin rewrite (`/cdn` → `sibaemotion.com`), so the WebGL studio and the browser can share the files.
+
+## Run
+
+```bash
+npm install
+npm run dev
+npm run build
+```
+
+English lives at `/en`, Turkish at `/tr`. Russian, German and Greek are reserved on the locale type and fall back to English until copy is written.
+
+## What the floor does
+
+- Drag the EX5. Twenty-four real frames, inertia, and a paint wipe between Snowy White, Moonlight Silver, Frost Grey, Turquoise Green and Carbon Black.
+- Other colours change only when a real exterior photograph exists (BOX, 007, VIGO, RD6, RD6 Econ). Models without those renders do not grow fake swatches.
+- The studio behind the car is a WebGL stage: paint-tinted spot, a sweeping volume, and a polished floor. Cutouts throw a reflection. Plate photographs fade into the dark at the edges.
+- A compare drawer holds two or three cars. A range instrument compares a year of current with a fuel figure you type yourself.
+- Test-drive notes go to WhatsApp `+90 548 861 15 91` and `mahmut@sibaltd.com` with the model, trim, paint and cabin attached.
+
+## Open
+
+There is no licensed GLB in the set. The spin is photographic. A mesh can replace the EX5 frames later without changing the page.
